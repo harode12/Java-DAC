@@ -1,15 +1,16 @@
-import java.util.Date;
-import java.util.Scanner;
+package demo;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
-public class VehicleService {
-	static Vehicle[] veharr;
+import java.util.Date;
+import java.util.Scanner;
+public class VehicleService1 {
+	static Vehicle1[] veharr;
 	static int cnt;
 	static {
-		veharr=new Vehicle[100];
-		veharr[0]= new Vehicle(10,"Pratik","2 wheeler",new Date(2020-12-12));
-		veharr[1]= new Vehicle(10,"pranit","3 wheeler",new Date(2021-11-12));
-		veharr[2]= new Vehicle(10,"pranav","4 wheeler",new Date(2022-10-12));
+		veharr=new Vehicle1[100];
+		veharr[0]= new Vehicle1(10,"Pratik","2 wheeler",new Date(2020-12-12));
+		veharr[1]= new Vehicle1(10,"pranit","3 wheeler",new Date(2021-11-12));
+		veharr[2]= new Vehicle1(10,"pranav","4 wheeler",new Date(2022-10-12));
 	}
 public static boolean AddNewVehicle() {
 	Scanner sc = new Scanner(System.in);
@@ -26,9 +27,14 @@ public static boolean AddNewVehicle() {
 	String dop=sc.next();
 	SimpleDateFormat sdf = new SimpleDateFormat();
 	Date bdop=null;
-    bdop=sdf.parse(dop);
+    try {
+		bdop=sdf.parse(dop);
+	} catch (ParseException e) {
+		// TODO Auto-generated catch block
+		e.printStackTrace();
+	}
     
-    Vehicle v = new Vehicle(vid,nm,vtype,bdop);
+    Vehicle1 v = new Vehicle1(vid,nm,vtype,bdop);
     if(cnt==veharr.length) {
 		return false;
 	}else {
