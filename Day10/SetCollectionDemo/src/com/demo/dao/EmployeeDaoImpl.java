@@ -54,7 +54,10 @@ public class EmployeeDaoImpl implements EmployeeDao{
 //			   es.add(e);
 //		   }
 //	   }
-		Set<Employee> es = eset.stream().filter(e->e.getEname().equals(nm)).collect(Collectors.toSet());
+		Set<Employee> es = eset.stream().
+		filter(e->e.getEname()
+		.equals(nm))
+		.collect(Collectors.toSet());
 	    
 		if(es.size()>0) {
 		   return es;
@@ -72,7 +75,7 @@ public class EmployeeDaoImpl implements EmployeeDao{
 	public boolean removeById(int id) {
 		return eset.remove(new Employee(id));
 	}
-	
+    
 	@Override
 	public boolean updateBySal(int id, double sal) {
 		// TODO Auto-generated method stub

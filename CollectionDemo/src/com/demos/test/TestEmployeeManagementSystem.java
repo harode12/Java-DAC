@@ -73,7 +73,7 @@ public class TestEmployeeManagementSystem {
 				}
 				
 			}
-			case 7->{  //6. delete by salary
+			case 7->{  //7. delete by salary
 				System.out.println("Enter salary for Remove");
 				int esal=sc.nextInt();
 				boolean status= eservice.deleteBySal(esal);
